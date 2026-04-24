@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: muduguduconnect-api
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      # Set these in the Render dashboard:
+      # DATABASE_URL  → your MySQL connection string (PlanetScale or Railway)
+      # FRONTEND_URL  → your Vercel/Netlify frontend URL (ex: https://muduguduconnect.vercel.app)
+      # JWT_SECRET    → a strong random string (64+ chars)
+      # EMAIL_HOST, EMAIL_PORT, EMAIL_USER, EMAIL_PASS, EMAIL_FROM
